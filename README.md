@@ -1,6 +1,6 @@
 # Claude Code skills
 
-Personal [Claude Code](https://claude.com/claude-code) skills by Thomas, CTO of **Hungry Nuggets**, a small web agency in Belgium that builds WordPress sites.
+Personal [Claude Code](https://claude.com/claude-code) skills by Thomas, CTO of **Hungry Nuggets**, a communication agency in Belgium. These are the skills I use for our clients' websites (WordPress, Breakdance, Plesk, Figma).
 
 These are the skills I actually run day to day, published as they are. Most of them are written in French. Client names, servers, domains and IDs have been replaced with placeholders such as `<client-domain>`, `<plesk-server>`, `<dev-domain>` or `<bucket>`: swap in your own values.
 
