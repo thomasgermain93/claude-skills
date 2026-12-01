@@ -1,0 +1,127 @@
+<!-- =========================================================
+     Bannière cookie HN — TermsFeed Cookie Consent + Google Consent Mode v2
+     À coller dans Breakdance → Settings → Custom Code → Footer
+     (via set_global_option, PAS wp option update — voir SKILL.md)
+     Placeholders à remplacer :
+       {{SITE_NAME}}          ex: Client A
+       {{PRIVACY_URL}}        ex: https://<client-domain>/politique-de-confidentialite/
+       {{CTA_FROM}} {{CTA_TO}} couleurs du gradient CTA de la charte (ex: #0FA2D0 / #0B4F91)
+       {{FONT}}               police de la charte (ex: 'Nacelle')
+     ========================================================= -->
+
+<!-- 1) TermsFeed Cookie Consent loader -->
+<script
+  type="text/javascript"
+  src="https://www.termsfeed.com/public/cookie-consent/4.2.0/cookie-consent.js"
+  charset="UTF-8"></script>
+
+<!-- 2) Google Consent Mode v2 : tout refusé par défaut -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'denied',
+    personalization_storage: 'denied',
+    security_storage: 'granted',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+</script>
+
+<!-- 3) Bannière + mise à jour du consentement + réouverture -->
+<script type="text/javascript" charset="UTF-8">
+  function hnInitCookieBanner() {
+
+    cookieconsent.run({
+      notice_banner_type: "simple",
+      consent_type: "express",
+      palette: "light",
+      language: "fr",
+      page_load_consent_levels: ["strictly-necessary"],
+      notice_banner_reject_button_hide: false,
+      preferences_center_close_button_hide: false,
+      page_refresh_confirmation_buttons: false,
+      website_name: "{{SITE_NAME}}",
+      website_privacy_policy_url: "{{PRIVACY_URL}}",
+      callbacks: {
+        scripts_specific_loaded: function(level) {
+          switch(level) {
+            case 'tracking':
+              gtag('consent', 'update', { analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted' });
+              break;
+            case 'functionality':
+              gtag('consent', 'update', { functionality_storage:'granted', personalization_storage:'granted' });
+              break;
+            case 'targeting':
+              gtag('consent', 'update', { ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted' });
+              break;
+          }
+        }
+      },
+      callbacks_force: true
+    });
+
+    // Réouverture du centre de préférences depuis un lien "Gérer les cookies".
+    // Cible : id #open_preferences_center OU classe .hn-cookie-reopen (portée par le <li> du menu).
+    document.addEventListener('click', function(e) {
+      var t = e.target.closest ? e.target.closest('#open_preferences_center, .hn-cookie-reopen') : null;
+      if (t) {
+        e.preventDefault();
+        // TermsFeed cookie-consent 4.2.0 : la méthode est openPreferencesCenter (camelCase).
+        if (window.cookieconsent && typeof window.cookieconsent.openPreferencesCenter === 'function') {
+          window.cookieconsent.openPreferencesCenter();
+        }
+      }
+    });
+
+  }
+
+  // Un agrégateur/deferer de JS peut exécuter ce script APRÈS DOMContentLoaded :
+  // l'event ne se reproduit jamais et la bannière ne s'afficherait pas. On teste readyState.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hnInitCookieBanner);
+  } else {
+    hnInitCookieBanner();
+  }
+</script>
+
+<!-- 4) [OPTIONNEL] Si GA4/GTM déjà actif sur le site : charger le tag gtag/gtm avec
+     type="text/plain" data-cookie-consent="tracking" pour qu'il soit gaté par le consentement.
+     Si AUCUN tracking configuré : NE PAS ajouter cette section (Consent Mode v2 seul suffit en prévention). -->
+
+<!-- 5) Style à la charte -->
+<style>
+  .cc-nb-main-container {
+    background:#FFFFFF !important; border:none !important; border-radius:20px !important;
+    box-shadow:0 10px 40px rgba(0,0,0,.15) !important; font-family:{{FONT}}, system-ui, sans-serif !important;
+  }
+  .cc-nb-title { color:#131313 !important; font-weight:600 !important; }
+  .cc-nb-text, .cc-nb-text-purposes, .cc-nb-text-purposes-item { color:#646464 !important; }
+  .cc-nb-text a, .cc-nb-text-urls-privacy a { color:{{CTA_TO}} !important; text-decoration:underline !important; }
+  .cc-nb-okagree {
+    background:linear-gradient(90deg, {{CTA_FROM}} 0%, {{CTA_TO}} 100%) !important;
+    border:none !important; color:#FFFFFF !important; border-radius:9999px !important;
+    font-weight:500 !important; padding:14px 24px !important;
+  }
+  .cc-nb-okagree:hover { filter:brightness(1.05); }
+  .cc-nb-reject, .cc-nb-changep {
+    background:#FFFFFF !important; border:1px solid {{CTA_TO}} !important; color:{{CTA_TO}} !important;
+    border-radius:9999px !important; font-weight:500 !important; padding:14px 24px !important;
+  }
+  .cc-nb-reject:hover, .cc-nb-changep:hover { background:#F1F1F9 !important; }
+  #termsfeed-com---preferences-center, .cc-pc-container {
+    font-family:{{FONT}}, system-ui, sans-serif !important; border-radius:20px !important;
+  }
+  .cc-pc-head-title-headline { color:#131313 !important; }
+  .cc-cp-foot-save {
+    background:linear-gradient(90deg, {{CTA_FROM}} 0%, {{CTA_TO}} 100%) !important;
+    border:none !important; color:#FFFFFF !important; border-radius:9999px !important;
+  }
+</style>
+
+<!-- 6) Lien de réouverture (à placer dans footer/menu) :
+     - Élément Breakdance : <a href="#" id="open_preferences_center">Gérer les cookies</a>
+     - Item de menu WP (l'UI ne permet pas d'id custom) : ajouter la classe CSS
+       "hn-cookie-reopen" dans le champ "Classes CSS" de l'item de menu. -->
